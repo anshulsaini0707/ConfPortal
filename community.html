@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Channel - ConfPortal</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+    }
+    body { 
+      background-color: #f8fafc; 
+      color: #1e293b; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+    }
+    header { 
+      background: #fff; 
+      border-bottom: 1px solid #e2e8f0; 
+      padding: 1rem 2rem; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      position: sticky; 
+      top: 0; 
+      z-index: 10; 
+    }
+    .nav-links { 
+      display: flex; 
+      gap: 0.6rem; 
+      align-items: center; 
+      flex-wrap: wrap;
+    }
+    .btn { 
+      padding: 0.45rem 0.85rem; 
+      border-radius: 6px; 
+      text-decoration: none; 
+      font-size: 0.85rem; 
+      cursor: pointer; 
+      border: 1px solid #cbd5e1; 
+      background: #fff; 
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn:hover {
+      background: #f1f5f9;
+    }
+    .btn-primary { 
+      background: #2563eb; 
+      color: #fff; 
+      border: 1px solid #2563eb; 
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+    .btn-danger:hover {
+      background: #fca5a5;
+    }
+    .container { 
+      max-width: 900px; 
+      width: 100%; 
+      margin: 2rem auto; 
+      padding: 0 1rem; 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+    }
+    .chat-box { 
+      background: #fff; 
+      border: 1px solid #e2e8f0; 
+      border-radius: 8px; 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+      height: 620px; 
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03); 
+    }
+    .chat-header { 
+      padding: 1rem 1.5rem; 
+      border-bottom: 1px solid #e2e8f0; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      background: #f8fafc; 
+    }
+    .chat-messages { 
+      flex: 1; 
+      padding: 1.5rem; 
+      overflow-y: auto; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 1.2rem; 
+    }
+    .msg-item { 
+      display: flex; 
+      flex-direction: column; 
+      max-width: 80%; 
+    }
+    .msg-item.self { 
+      align-self: flex-end; 
+    }
+    .msg-item.other { 
+      align-self: flex-start; 
+    }
+    .msg-bubble { 
+      padding: 0.8rem 1rem; 
+      border-radius: 8px; 
+      font-size: 0.9rem; 
+      line-height: 1.4; 
+      position: relative; 
+    }
+    .msg-item.self .msg-bubble { 
+      background: #2563eb; 
+      color: #fff; 
+      border-bottom-right-radius: 1px; 
+    }
+    .msg-item.other .msg-bubble { 
+      background: #f1f5f9; 
+      color: #1e293b; 
+      border-bottom-left-radius: 1px; 
+    }
+    .msg-meta { 
+      font-size: 0.75rem; 
+      color: #64748b; 
+      margin-bottom: 0.3rem; 
+      display: flex; 
+      gap: 0.4rem; 
+      align-items: center; 
+    }
+    .badge-role { 
+      font-size: 0.65rem; 
+      padding: 0.1rem 0.4rem; 
+      border-radius: 9999px; 
+      text-transform: uppercase; 
+      font-weight: 700; 
+    }
+    .role-admin { background: #fee2e2; color: #991b1b; }
+    .role-speaker { background: #fef3c7; color: #92400e; }
+    .role-attendee { background: #e0e7ff; color: #3730a3; }
+    .chat-footer { 
+      padding: 1rem; 
+      border-top: 1px solid #e2e8f0; 
+      display: flex; 
+      gap: 0.5rem; 
+      background: #fff; 
+    }
+    .chat-input { 
+      flex: 1; 
+      padding: 0.7rem 1rem; 
+      border: 1px solid #cbd5e1; 
+      border-radius: 6px; 
+      outline: none; 
+      font-size: 0.9rem; 
+    }
+    .chat-input:focus { 
+      border-color: #2563eb; 
+    }
+    .conf-select { 
+      padding: 0.55rem; 
+      border: 1px solid #cbd5e1; 
+      border-radius: 6px; 
+      font-size: 0.85rem; 
+      max-width: 250px; 
+      background: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" style="text-decoration: none; color: #0f172a;">
+      <h2 style="font-size: 1.25rem;">Conference Community</h2>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="btn">Browse</a>
+      <a href="admin-dashboard.html" class="btn">Admin View</a>
+      <a href="speaker-dashboard.html" class="btn">Speaker View</a>
+      <a href="attendee-dashboard.html" class="btn">Attendee View</a>
+      <a href="notifications.html" class="btn">Alerts</a>
+      <a href="auth.html" class="btn btn-danger">Logout</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="chat-box">
+      <!-- Channel Header & Static Topic Selector -->
+      <div class="chat-header">
+        <div>
+          <strong>Channel Discussion</strong>
+          <span style="font-size: 0.8rem; color: #64748b; display: block;">Organizers, speakers, and attendees collaborate here</span>
+        </div>
+        <select class="conf-select">
+          <option value="All">All Discussions</option>
+          <option value="ai-summit">Global AI & Cloud Summit 2026</option>
+          <option value="web-dev">Modern Web Architecture</option>
+        </select>
+      </div>
+
+      <!-- Pre-Populated Chat Message Stream -->
+      <div class="chat-messages" id="messages-container">
+        <!-- Message 1: Organizer / Admin -->
+        <div class="msg-item other">
+          <div class="msg-meta">
+            <strong>Elena Vance</strong>
+            <span class="badge-role role-admin">Admin</span>
+            <span>10:14 AM</span>
+          </div>
+          <div class="msg-bubble">
+            Welcome to the official summit community room! Hall A doors open 30 minutes before the keynote begins tomorrow.
+          </div>
+        </div>
+
+        <!-- Message 2: Speaker -->
+        <div class="msg-item other">
+          <div class="msg-meta">
+            <strong>Dr. Roy Miller</strong>
+            <span class="badge-role role-speaker">Speaker</span>
+            <span>10:20 AM</span>
+          </div>
+          <div class="msg-bubble">
+            Looking forward to meeting everyone. I've linked the supplemental code notebook on my session dashboard for those wanting to follow along!
+          </div>
+        </div>
+
+        <!-- Message 3: Attendee Question -->
+        <div class="msg-item other">
+          <div class="msg-meta">
+            <strong>Marcus Brody</strong>
+            <span class="badge-role role-attendee">Attendee</span>
+            <span>10:28 AM</span>
+          </div>
+          <div class="msg-bubble">
+            Will the workshop sessions be recorded for pass holders who can only join virtually?
+          </div>
+        </div>
+
+        <!-- Message 4: Outgoing User Response (Self) -->
+        <div class="msg-item self">
+          <div class="msg-meta" style="justify-content: flex-end;">
+            <span>10:31 AM</span>
+            <span>You</span>
+          </div>
+          <div class="msg-bubble">
+            Yes, Marcus! All badge registrations include on-demand access links in the attendee portal 24 hours after the conference ends.
+          </div>
+        </div>
+      </div>
+
+      <!-- Static Submission Form -->
+      <form class="chat-footer" action="#" method="get">
+        <input 
+          type="text" 
+          class="chat-input" 
+          placeholder="Type your announcement or query..." 
+          required 
+          autocomplete="off" 
+        />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

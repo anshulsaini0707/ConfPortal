@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conference Platform - Authentication</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+    .auth-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .auth-header h1 {
+      font-size: 1.5rem;
+      color: #1f2937;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 0.3rem;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: #2563eb;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 4px;
+      background-color: #2563eb;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+    .btn-secondary {
+      background-color: #4b5563;
+    }
+    .btn-secondary:hover {
+      background-color: #374151;
+    }
+    .demo-hint {
+      margin-top: 1.5rem;
+      padding: 0.8rem;
+      background: #f9fafb;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+    .demo-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .demo-link-btn {
+      display: block;
+      text-align: center;
+      padding: 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+      color: #1f2937;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: #ffffff;
+    }
+    .demo-link-btn:hover {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Conference Portal</h1>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form" method="get">
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" placeholder="admin@conf.com" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </div>
+
+      <!-- Default Sign In (e.g. routes to Attendee dashboard) -->
+      <button type="submit" formaction="attendee-dashboard.html" class="btn">
+        Sign In
+      </button>
+    </form>
+
+    <!-- Direct Demo Links to all 3 Dashboards (Pure HTML <a> tags) -->
+    <div class="demo-hint">
+      <strong>Jump to Dashboard:(Demo)</strong>
+      <div class="demo-links">
+        <a href="admin-dashboard.html" class="demo-link-btn">Admin Dashboard</a>
+        <a href="speaker-dashboard.html" class="demo-link-btn">Speaker Dashboard</a>
+        <a href="attendee-dashboard.html" class="demo-link-btn">Attendee Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

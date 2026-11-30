@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications - ConfPortal</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+    }
+    body { 
+      background-color: #f8fafc; 
+      color: #1e293b; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+    }
+    header { 
+      background: #fff; 
+      border-bottom: 1px solid #e2e8f0; 
+      padding: 1rem 2rem; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .header-links {
+      display: flex; 
+      gap: 0.6rem; 
+      align-items: center; 
+      flex-wrap: wrap;
+    }
+    .btn { 
+      padding: 0.45rem 0.9rem; 
+      border-radius: 6px; 
+      text-decoration: none; 
+      font-size: 0.85rem; 
+      cursor: pointer; 
+      border: 1px solid #cbd5e1; 
+      background: #fff; 
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover {
+      background: #f1f5f9;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+    .btn-danger:hover {
+      background: #fca5a5;
+    }
+    .container { 
+      max-width: 800px; 
+      width: 100%; 
+      margin: 2rem auto; 
+      padding: 0 1rem; 
+      flex: 1; 
+    }
+    .notif-header { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      margin-bottom: 1.5rem; 
+    }
+    .notif-card { 
+      background: #fff; 
+      border: 1px solid #e2e8f0; 
+      border-radius: 8px; 
+      padding: 1.25rem; 
+      margin-bottom: 1rem; 
+      display: flex; 
+      gap: 1rem; 
+      align-items: flex-start; 
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02); 
+    }
+    .notif-card.unread { 
+      border-left: 4px solid #2563eb; 
+      background: #fdfefe; 
+    }
+    .notif-icon { 
+      background: #eff6ff; 
+      color: #2563eb; 
+      width: 40px; 
+      height: 40px; 
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 1.1rem; 
+      flex-shrink: 0; 
+    }
+    .icon-success {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .icon-warning {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .notif-content { 
+      flex: 1; 
+    }
+    .notif-title { 
+      font-size: 1rem; 
+      font-weight: 600; 
+      color: #0f172a; 
+      margin-bottom: 0.25rem; 
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .unread-dot {
+      width: 8px;
+      height: 8px;
+      background: #2563eb;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .notif-message { 
+      font-size: 0.875rem; 
+      color: #475569; 
+      line-height: 1.4; 
+      margin-bottom: 0.4rem; 
+    }
+    .notif-time { 
+      font-size: 0.75rem; 
+      color: #94a3b8; 
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" style="text-decoration: none; color: #0f172a;">
+      <h2 style="font-size: 1.25rem;">Notifications & Activity</h2>
+    </a>
+    <div class="header-links">
+      <a href="index.html" class="btn">Discover Events</a>
+      <a href="community.html" class="btn">Community Hub</a>
+      <a href="admin-dashboard.html" class="btn">Admin View</a>
+      <a href="speaker-dashboard.html" class="btn">Speaker View</a>
+      <a href="attendee-dashboard.html" class="btn">Attendee View</a>
+      <a href="auth.html" class="btn btn-danger">Logout</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="notif-header">
+      <h3>Recent Alerts</h3>
+      <a href="#" class="btn">Mark All as Read</a>
+    </div>
+
+    <div id="notifications-list">
+      <div class="notif-card unread">
+        <div class="notif-icon icon-success">🎟️</div>
+        <div class="notif-content">
+          <div class="notif-title">
+            Pass Reserved Successfully
+            <span class="unread-dot"></span>
+          </div>
+          <div class="notif-message">
+            Your seat for <strong>Global AI & Cloud Summit 2026</strong> has been confirmed. Pass ID <code>CONF-89421</code> is now ready in your attendee dashboard.
+          </div>
+          <div class="notif-time">15 minutes ago</div>
+        </div>
+      </div>
+
+      <div class="notif-card unread">
+        <div class="notif-icon icon-warning">🕒</div>
+        <div class="notif-content">
+          <div class="notif-title">
+            Room Reassignment Alert
+            <span class="unread-dot"></span>
+          </div>
+          <div class="notif-message">
+            The keynote session <em>Modern Web & CSS Architecture</em> has been shifted to Main Auditorium (Hall A) to accommodate higher attendee turnouts.
+          </div>
+          <div class="notif-time">2 hours ago</div>
+        </div>
+      </div>
+
+      <div class="notif-card">
+        <div class="notif-icon">📁</div>
+        <div class="notif-content">
+          <div class="notif-title">Speaker Resources Uploaded</div>
+          <div class="notif-message">
+            Dr. Roy Miller published supplemental slide decks and notebook repositories for the Distributed Systems workshop.
+          </div>
+          <div class="notif-time">Yesterday at 4:45 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
